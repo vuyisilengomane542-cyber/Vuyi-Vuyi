@@ -1,0 +1,253 @@
+.main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Visually hidden but still keyboard/screen-reader accessible */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Game controls + status ---------- */
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px 20px;
+    width: min(92vw, 560px);
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    border: 5px solid pink;
+    border-radius: 1.5rem;
+    backdrop-filter: blur(10px);
+    font-family: sans-serif;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.control-group[hidden] {
+    display: none;
+}
+
+.control-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: purple;
+}
+
+.game-controls select,
+.game-controls button {
+    padding: 8px 12px;
+    border: 2px solid purple;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.game-controls button {
+    background-color: purple;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-controls button:hover {
+    background-color: plum;
+    color: black;
+}
+
+.status {
+    margin: 12px auto 0;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(11, 11, 20, 0.75);
+    color: pink;
+    font-family: sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ---------- Board ---------- */
+/* Grid keeps the 8x8 squares exact; percentage heights inside an
+   auto-height flex container (the old approach) don't resolve reliably. */
+.chessboard {
+    border: clamp(6px, 2vw, 15px) solid pink;
+    border-radius: clamp(1rem, 4vw, 2rem);
+    backdrop-filter: blur(10px);
+    width: min(92vw, 560px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    box-sizing: border-box;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.chessboard div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 7vw, 40px);
+    font-variant-emoji: text; /* stop chess glyphs (e.g. the black pawn) turning into emoji */
+    text-shadow: 2px 1px plum;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    box-sizing: border-box;
+}
+
+.a {
+    background-color: pink;
+}
+
+/* Where the last move came from / went to */
+.chessboard div.last-move {
+    box-shadow: inset 0 0 0 4px rgba(128, 0, 128, 0.45);
+}
+
+/* Legal squares for the selected piece */
+.chessboard div.move-hint {
+    background-image: radial-gradient(circle, rgba(128, 0, 128, 0.55) 22%, transparent 24%);
+}
+
+/* King in check */
+.chessboard div.in-check {
+    background-color: #ff6b6b;
+}
+
+.selected {
+    outline: 4px solid gold;
+    outline-offset: -4px;
+    transition: .2s ease; /* was 2s, which made selecting feel laggy */
+}
+
+.selected:hover {
+    scale: 1.2;
+}
+
+/* ---------- Music player ---------- */
+.music-player {
+    border: 5px solid pink;
+    border-radius: 2rem;
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    text-align: center;
+    width: 300px;
+    max-width: 92vw;
+    margin: 20px auto;
+    font-family: sans-serif;
+}
+
+#song-title {
+    font-weight: bold;
+    color: purple;
+    margin: 0 0 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.player-controls button {
+    background-color: purple;
+    color: white; /* the icons had no colour set, so they were dark on purple */
+    border: none;
+    padding: 8px 12px;
+    margin: 0 4px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.player-controls button:hover {
+    background-color: plum;
+    color: black;
+}
+
+.music-upload {
+    margin-top: 12px;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 2px solid purple;
+    border-radius: 5px;
+    background: transparent;
+    color: purple;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.upload-btn:hover,
+.sr-only:focus + .upload-btn {
+    background: purple;
+    color: white;
+}
+
+.music-message {
+    margin-top: 6px;
+    min-height: 1em;
+    font-size: 13px;
+    color: purple;
+}
+
+.playlist {
+    margin-top: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 6px;
+}
+
+.track.active {
+    background: rgba(255, 192, 203, 0.6);
+}
+
+.track-name {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    border: none;
+    background: none;
+    color: purple;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.track.active .track-name {
+    font-weight: bold;
+}
+
+.track-remove {
+    padding: 0 8px;
+    border: none;
+    background: none;
+    color: red;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}

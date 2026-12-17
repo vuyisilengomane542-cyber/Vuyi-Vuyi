@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess - Vuyi's Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sidenav-style.css">
+    <link rel="stylesheet" href="abd.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <div class="main">
+        <div class="navbar">
+            <img src="pics/logo.png" alt="Vuyi Vuyi logo" class="logo">
+            <ul>
+                <li><p>made by <i>Vuyi-Vuyi</i></p></li>
+            </ul>
+        </div>
+
+        <nav>
+            <input type="checkbox" id="sidebar-active">
+            <label for="sidebar-active" class="open-sidebar-button">
+                <i class="fa-solid fa-pause"></i>
+            </label>
+
+            <label id="overlay" for="sidebar-active"></label>
+            <div class="links-container">
+                <label for="sidebar-active" class="close-sidebar-button">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </label>
+
+                <a class="home-link" href="mini-game.html">MINI GAMES</a>
+                <a class="home-link" href="clicker-game.html">CLICKER-GAME</a>
+                <a href="#">BALL ESCAPE</a>
+                <a class="home-link" href="tic-tac-toe.html">TIC-TAC-TOE</a>
+                <a class="home-link" href="clicker-game-BMW.html">CLICKER-GAME:BMW</a>
+            </div>
+        </nav>
+
+        <div class="game-controls">
+            <div class="control-group">
+                <label for="mode-select">Game mode</label>
+                <select id="mode-select">
+                    <option value="bot" selected>Play vs Bot</option>
+                    <option value="two">2 Players</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="difficulty-wrap">
+                <label for="difficulty-select">Bot difficulty</label>
+                <select id="difficulty-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <button type="button" id="new-game-btn">New Game</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite">White to move</p>
+
+        <div class="chessboard">
+            <div class="a">&#9820;</div>
+            <div class="b">&#9822;</div>
+            <div class="a">&#9821;</div>
+            <div class="b">&#9819;</div>
+            <div class="a">&#9818;</div>
+            <div class="b">&#9821;</div>
+            <div class="a">&#9822;</div>
+            <div class="b">&#9820;</div>
+
+            <div class="b">&#9823;</div>
+            <div class="a">&#9823;</div>
+            <div class="b">&#9823;</div>
+            <div class="a">&#9823;</div>
+            <div class="b">&#9823;</div>
+            <div class="a">&#9823;</div>
+            <div class="b">&#9823;</div>
+            <div class="a">&#9823;</div>
+
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+            <div class="b"></div>
+            <div class="a"></div>
+
+            <div class="a">&#9817;</div>
+            <div class="b">&#9817;</div>
+            <div class="a">&#9817;</div>
+            <div class="b">&#9817;</div>
+            <div class="a">&#9817;</div>
+            <div class="b">&#9817;</div>
+            <div class="a">&#9817;</div>
+            <div class="b">&#9817;</div>
+
+            <div class="b">&#9814;</div>
+            <div class="a">&#9816;</div>
+            <div class="b">&#9815;</div>
+            <div class="a">&#9813;</div>
+            <div class="b">&#9812;</div>
+            <div class="a">&#9815;</div>
+            <div class="b">&#9816;</div>
+            <div class="a">&#9814;</div>
+        </div>
+
+        <div class="music-player">
+            <p id="song-title">Track 1</p>
+            <audio id="audio-player"></audio>
+
+            <div class="player-controls">
+                <button id="prev-btn" aria-label="Previous song"><i class="fa-solid fa-backward"></i></button>
+                <button id="play-btn" aria-label="Play or pause"><i class="fa-solid fa-play"></i></button>
+                <button id="next-btn" aria-label="Next song"><i class="fa-solid fa-forward"></i></button>
+            </div>
+
+            <div class="music-upload">
+                <input type="file" id="music-upload" class="sr-only" accept="audio/*" multiple>
+                <label for="music-upload" class="upload-btn"><i class="fa-solid fa-plus"></i> Add your music</label>
+                <p id="music-message" class="music-message" aria-live="polite"></p>
+            </div>
+
+            <div id="playlist" class="playlist"></div>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </a>
+
+    <script src="script.js"></script>
+    <script src="music-player.js"></script>
+
+</body>
+</html>
