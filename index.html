@@ -1,80 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta name="viewport" content="width=device-width, anitial-scale=1.0"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Vuyi's Portfolio</title>
 	<link rel="stylesheet" href="style.css">
-	<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
-	
-	
-	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+	<link rel="manifest" href="manifest.json">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-  	<link rel="preconnect" href="https://gstatic.com" crossorigin>
-  	<link href="https://googleapis.com" rel="stylesheet">
-  	<link rel="stylesheet" href="styles.css">
-
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
 <body>
 
-	
+	<div class="main">
+		<div class="navbar">
+			<img src="pics/logo.png" alt="Vuyi Vuyi logo" class="logo">
 
-		<div class="main">
-			<div class="navbar">
-				<img src="pics/logo.png" height="300" width="500" class="logo">
-				
-				<ul>
-					<li><a href="index.html">HOME</a></li>
-					<li><a href="about.html">ABOUT</a></li>
-					<li><a href="edits.html">MY EDITS</a></li>
-					<li><a href="mini-game.html">MINI GAME</a></li>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="about.html">ABOUT</a></li>
+				<li><a href="edits.html">MY EDITS</a></li>
+				<li><a href="mini-game.html">MINI GAME</a></li>
+			</ul>
+		</div>
+
+		<div class="info">
+			<h2>Hi, I'm <span>VUYI VUYI</span>.</h2>
+			<h1>Y<span>ou</span>T<span>uber</span></h1>
+
+			<a href="https://www.youtube.com/@VuyiVuyi-fr2lr">Please Subscribe</a>
+
+			<div class="tagline">
+				<p>Best for a clean look that gets straight to the point.</p>
+
+				<p>Just a fan sharing my love for <br>Transformers through editing!</p>
+
+				<p>I spend my free time hobby-editing my favorite movie <br>scenes using YouCut. Hope you enjoy the vibes!</p>
+
+				<p><u>Don't forget to</u>:</p>
+
+				<ul class="vertical-list">
+					<li>Like</li>
+					<li>Comment your favorite bot</li>
+					<li>Subscribe for more!</li>
 				</ul>
-			</div>
 
-			<div class="info">
-				<h2>Hi, I'm <span>VUYI VUYI</span>.</h2>
-				<h1>Y<span>ou</span>T<span>uber</span></h1>
-				<h3>Best for a clean look that gets staight to it.
-				Just a fan sharing my love for Transformers<br> though editing.</h3>
-				
-				<a href="https://www.youtube.com/@VuyiVuyi-fr2lr">Please Subscribe</a>
-
-				
-				<h3>Best for a clean look that gets straight to the point.
-
-					<p>Just a fan sharing my love for <br>Transformers through editing!</p> 
-
-					<p>I spend my free time hobby-editing my favorite movie <br>scenes using YouCut. Hope you enjoy the vibes!</p>
-
-					<p><u>Don't forget to</u>:</p>
-					
-					<ul class="vertical-list"></ul>
-						<li> Like</li>
-						<li> Comment your favorite bot</li>
-						<li> Subscribe for more!</li>
-					</ul>
-
-					<p>#Transformers #Edits #YouCut #TransformersMovie #Shorts</p>
-				</h3>
-				
-			</div>
-			
-			<div class="image">
-				<img src="pics/prime.png" class="prime">
+				<p>#Transformers #Edits #YouCut #TransformersMovie #Shorts</p>
 			</div>
 		</div>
 
-		<a href="#" class="back-to-top">
-			<span class="material-symbols-outlined">arrow_upward</span>
-		</a>
+		<div class="image">
+			<img src="pics/prime.png" alt="Optimus Prime" class="prime">
+		</div>
+	</div>
 
-	<script type="text/javascript"></script>
-	<script>
-		if ('serviceWorker'in navigation){
-			navigator.serviceWorker.register('./sw.js')
-			.then(()=>console.log("App ready to install"))
-			.catch((err)=> console.log(service worker failed:",err"))
-		}
-	</script>
-	
+	<a href="#" class="back-to-top" aria-label="Back to top">
+		<span class="material-symbols-outlined">arrow_upward</span>
+	</a>
+
 </body>
 </html>

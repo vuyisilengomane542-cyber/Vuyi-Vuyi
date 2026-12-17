@@ -18,11 +18,13 @@ body::before {
 	content: "";
 	position: fixed;
 	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 	background-image: url("pics/vv.jpg");
-	background-repeat: repeat-y; 
-	background-size: cover;   
+	background-repeat: repeat-y;
+	background-size: cover;
 	background-position: top center;
-	opacity: 30;
+	opacity: 1; /* was 30, which is invalid (max is 1) and was clamped to 1 anyway */
 	filter: blur(5px);
 }
 
@@ -43,26 +45,21 @@ body::before {
 	justify-content: space-between;
 	border: 10px solid pink;
 	border-radius: 3rem;
-	 background: linear-gradient(
-    -45deg,
-    plum,
-    purple,
-    pink,
-    purple
-  );
-  background-size: 300% 300%;
-  animation: gradientFlow 8s ease infinite;
+	background: linear-gradient(-45deg, plum, purple, pink, purple);
+	background-size: 300% 300%;
+	animation: gradientFlow 8s ease infinite;
 }
+
 @keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
 }
 
 .navbar .logo {
@@ -80,7 +77,6 @@ ul li p {
 	border-radius: 10px;
 	display: inline-block;
 	transition: .2s ease;
-
 }
 
 ul {
@@ -117,12 +113,20 @@ ul li a:hover {
 	margin-bottom: 10px;
 }
 
-.info h2, .info h3 {
+.info h2,
+.info h3,
+.info p,
+.tagline {
 	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	font-size: 16px;
 	line-height: 1.6;
 	letter-spacing: 1px;
 	margin-bottom: 12px;
+}
+
+.box p,
+.box2 p {
+	margin-bottom: 0;
 }
 
 .info span {
@@ -155,7 +159,7 @@ ul li a:hover {
 	transition: 2s ease;
 }
 
-.box:hover{
+.box:hover {
 	scale: 1.3;
 }
 
@@ -169,7 +173,7 @@ ul li a:hover {
 	transition: 2s ease;
 }
 
-.box2:hover{
+.box2:hover {
 	scale: 1.3;
 }
 
@@ -204,62 +208,40 @@ ul li a:hover {
 	transform: translateX(15px);
 }
 
+/* ---- Edits page video grid ---- */
 .box3 {
 	border: 8px solid purple;
 	border-radius: 1rem;
 	backdrop-filter: blur(50px);
 	padding: 20px;
 	margin: 20px auto;
-	width: 100%;
+	width: 90%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 20px;
 }
 
-.videos, .videos2, .videos3 {
-	display: inline-block;
-	vertical-align: top;
-	width: 30%;
-	margin: 15px 1.2%;
-}
-
-.video iframe, .video2 iframe, .video3 iframe,
-.videos video, .videos2 video, .videos3 video, {
-	width: 100%;
-	hieght: auto;
-	aspect-ratio: 16 / 9;
-	border-radius: 1rem;
-}
-
+.videos, .videos2, .videos3,
 .videos4, .videos5, .videos6 {
-	display: inline-block;
-	vertical-align: top;
-	width: 30%;
-	margin: 15px 1.2%;
+	width: calc((100% - 40px) / 3);
 }
 
-.video iframe, .video2 iframe, .video3 iframe,
-.videos4 video, .videos5 video, .videos6 video, {
+.box3 iframe {
+	display: block;
 	width: 100%;
-	hieght: auto;
-	aspect-ratio: 16 / 9;
+	height: auto;
+	aspect-ratio: 9 / 16; /* YouTube Shorts are vertical */
+	border: 0;
 	border-radius: 1rem;
 }
 
 @media (max-width: 768px) {
-	.videos, .videos2, .videos3 {
-		display: block;
-		width: 100%;
-		margin: 15px auto;
-	}
-}
-
-@media (max-width: 768px) {
+	.videos, .videos2, .videos3,
 	.videos4, .videos5, .videos6 {
-		display: block;
 		width: 90%;
-		margin: 15px auto;
 	}
-}
 
-@media (max-width: 768px) {
 	.navbar {
 		flex-direction: column;
 		padding: 15px;
@@ -298,7 +280,7 @@ ul li a:hover {
 		font-size: 32px;
 	}
 
-	.info h2, .info h3 {
+	.info h2, .info h3, .info p, .tagline {
 		font-size: 15px;
 	}
 
@@ -317,14 +299,15 @@ ul li a:hover {
 		margin: 25px auto 0 auto;
 		display: block;
 	}
-
 }
+
+/* ---- Page transitions ---- */
 @view-transition {
 	navigation: auto;
 }
 
 ::view-transition-group(page-content) {
-	animation-duration: 12s;
+	animation-duration: 0.5s; /* was 12s */
 	animation-timing-function: ease;
 }
 
@@ -336,7 +319,7 @@ ul li a:hover {
 	animation-name: slide-in;
 }
 
-main {
+.main { /* was "main", but the pages use <div class="main">, not a <main> element */
 	view-transition-name: page-content;
 }
 
@@ -392,7 +375,7 @@ main {
 
 .back-to-top span {
 	font-size: 3rem;
-	transition: 0.2 ease-out;
+	transition: 0.2s ease-out; /* was "0.2" with no unit */
 }
 
 .back-to-top:hover {
@@ -401,7 +384,7 @@ main {
 
 .back-to-top span:hover {
 	transform: translateY(-4px);
-} 
+}
 
 ::selection {
 	background: peachpuff;
