@@ -319,9 +319,12 @@ ul li a:hover {
 	animation-name: slide-in;
 }
 
-.main { /* was "main", but the pages use <div class="main">, not a <main> element */
-	view-transition-name: page-content;
-}
+/* NOTE: view-transition-name is NOT set on .main on purpose. An element with a
+   view-transition-name becomes the containing block for position:fixed children,
+   which would break the back-to-top button and the mobile sidebar. Pages still
+   get the default cross-fade from @view-transition above. To get the slide
+   animation, put view-transition-name: page-content on a <main> wrapper that
+   does not contain any position:fixed elements. */
 
 .card img, .logo-image {
 	view-transition-name: article-image;

@@ -1,0 +1,122 @@
+:root {
+    --color-1: purple;
+    --text-color: white;
+    --accent-color: pink;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 12pt;
+    font-family: Poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* The page wrapper (.main) centres its children, so without a width the nav
+   shrank to fit its links. Match the 90% width of the top navbar instead. */
+nav {
+    width: 90%;
+    height: 60px;
+    margin: 0 auto;
+    background-color: var(--color-1);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-radius: clamp(1rem, 4vw, 2rem);
+    /* backdrop-filter removed: the background is solid, so it did nothing, and it
+       turned the nav into the container for position:fixed children, which
+       squashed the mobile sidebar into the 60px-tall nav bar. */
+}
+
+.links-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+nav a {
+    height: 100%;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+nav a:hover {
+    background-color: var(--accent-color);
+    border-radius: clamp(1rem, 4vw, 2rem);
+}
+
+/* Only the FIRST home link pushes the rest to the right. Before, every .home-link
+   had margin-right:auto, which split the free space between them and spread
+   the links out unevenly. */
+nav .home-link:first-of-type {
+    margin-right: auto;
+}
+
+#sidebar-active {
+    display: none;
+}
+
+.open-sidebar-button,
+.close-sidebar-button {
+    display: none;
+    color: var(--text-color); /* icons were black on purple */
+    cursor: pointer;
+}
+
+/* Breakpoint raised from 430px: with five links the bar overflowed on tablets
+   and large phones between 431px and ~800px. */
+@media (max-width: 800px) {
+    .links-container {
+        flex-direction: column;
+        align-items: flex-start;
+
+        position: fixed;
+        top: 0;
+        right: -100%;
+        z-index: 10;
+        width: 300px;
+        max-width: 85vw;
+
+        background-color: var(--color-1);
+        box-shadow: -5px 0 5px peachpuff;
+        transition: 0.75s ease-out;
+    }
+
+    nav a {
+        width: 100%;
+        height: auto;
+        padding: 20px 30px;
+        justify-content: flex-start;
+    }
+
+    nav .home-link:first-of-type {
+        margin-right: 0; /* auto margin would shrink this one link's hover area */
+    }
+
+    .open-sidebar-button,
+    .close-sidebar-button {
+        padding: 20px;
+        display: block;
+    }
+
+    #sidebar-active:checked ~ .links-container {
+        right: 0;
+    }
+
+    #sidebar-active:checked ~ #overlay {
+        height: 100%;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9;
+    }
+}
