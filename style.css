@@ -18,7 +18,7 @@ body::before {
 	content: "";
 	position: fixed;
 	inset: 0;
-	background-image: url("pics/VV.jpg");
+	background-image: url("pics/vv.jpg");
 	background-repeat: repeat-y; 
 	background-size: cover;   
 	background-position: top center;
