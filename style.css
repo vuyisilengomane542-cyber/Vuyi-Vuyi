@@ -339,23 +339,42 @@ ul li a:hover {
 	}
 }
 
+/* ---- Mini-game page ---- */
+/* The old .names/.game-logo/.game-des used position:absolute with no positioned
+   parent, so every card's text piled up at the bottom of the page.
+   Each card is now its own flex row and the text sits inside it. */
+.game-grid {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: stretch;
+}
+
+.game-card {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 25px;
+	padding: 10px 20px;
+	border: 5px solid plum;
+	border-radius: 1rem;
+	background: rgba(11, 11, 20, 0.6);
+}
+
+.game-card ul li a:hover {
+	scale: 1.2;
+}
+
 .names {
-	position: absolute;
-	right: 4px;
-	bottom: 25px;
+	margin-left: auto;
+	color: white;
 }
 
 .game-logo {
-	position: absolute;
-	left: 100px;
-	bottom: 27px;
 	color: brown;
 }
 
 .game-des {
-	position: absolute;
-	left: 180px;
-	bottom: 27px;
+	flex: 1 1 200px;
 	color: peachpuff;
 }
 
